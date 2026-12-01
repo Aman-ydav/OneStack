@@ -16,6 +16,13 @@ export const metadata: Metadata = {
   description:
     "Merge and compress PDF, convert Word to PDF, resize and compress images, make QR codes and short links. Free online tools, no sign-up, instant download.",
   applicationName: "OneStack",
+  // Search engine ownership checks. Paste the codes into Vercel env vars (see docs/SEARCH-CONSOLE.md).
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } }
+      : {}),
+  },
   alternates: { canonical: "/" },
   // Logo lives in /public/logo-mark.svg (see docs/ASSETS.md). Social cards are generated: app/opengraph-image.tsx
   openGraph: {
