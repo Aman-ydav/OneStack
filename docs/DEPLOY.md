@@ -160,12 +160,8 @@ ufw allow OpenSSH && ufw allow 'Nginx Full' && ufw enable
 4. Project > Settings > Domains: add `yourdomain.com` and `www.yourdomain.com`. Vercel shows the DNS records to create; add exactly those in Cloudflare DNS and set their proxy status to **DNS only (grey cloud)**. Choose which of the two is the main address; Vercel redirects the other.
 5. Any time you change a website variable, redeploy (they are baked in at build time).
 
-### Step 9. Tell Supabase about your domain
-Supabase > Authentication > URL Configuration:
-- Site URL: `https://yourdomain.com`
-- Redirect URLs: add `https://yourdomain.com/**`, `https://www.yourdomain.com/**` and `http://localhost:3000/**`
-
-Also set up your own email sender (Authentication > SMTP Settings, for example Resend or Brevo). Supabase's built-in email is heavily rate limited and will block sign-ups during a launch.
+### Step 9. Set up Google sign-in and tell Supabase about your domain
+Sign-in is Google only, so there are no emails to send. Follow [`GOOGLE-LOGIN.md`](GOOGLE-LOGIN.md). Use `https://yourdomain.com` where it says your Vercel address, and add `https://yourdomain.com/**` and `https://www.yourdomain.com/**` to the Supabase Redirect URLs.
 
 ## 5. After going live
 

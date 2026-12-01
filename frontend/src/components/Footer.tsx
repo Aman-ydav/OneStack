@@ -11,8 +11,7 @@ const GROUPS: Group[] = ["pdf", "document", "image", "link"];
 
 const ACCOUNT = [
   ["All tools", "/tools"],
-  ["Sign in", "/login"],
-  ["Create account", "/signup"],
+  ["Sign in with Google", "/login"],
   ["Dashboard", "/dashboard"],
   ["File history", "/dashboard/files"],
 ] as const;

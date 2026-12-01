@@ -129,7 +129,7 @@ export default function Home() {
                 <li key={g} className="flex items-center gap-2.5 text-sm text-fg2"><Check className="h-4 w-4 text-accent" /> {g}</li>
               ))}
             </ul>
-            <LinkButton href="/signup" variant="primary" size="lg" className="mt-8 w-full rounded-full">Create free account</LinkButton>
+            <LinkButton href="/login" variant="primary" size="lg" className="mt-8 w-full rounded-full">Sign in with Google</LinkButton>
           </div>
         </div>
       </section>

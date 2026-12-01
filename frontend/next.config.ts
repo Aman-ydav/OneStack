@@ -12,6 +12,9 @@ export default function config(phase: string): NextConfig {
       if (process.env.SHORT_LINK_PROXY !== "1" || !process.env.API_ORIGIN) return [];
       return [{ source: "/s/:code", destination: `${process.env.API_ORIGIN.replace(/\/$/, "")}/s/:code` }];
     },
+    async redirects() {
+      return [{ source: "/signup", destination: "/login", permanent: true }];
+    },
     images: { remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }] },
     typescript: { ignoreBuildErrors: false },
     eslint: { ignoreDuringBuilds: true },

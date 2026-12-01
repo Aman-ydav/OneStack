@@ -1,12 +1,12 @@
 "use client";
 
 import { Suspense } from "react";
-import { AuthForm } from "@/components/AuthForm";
+import { GoogleSignIn } from "@/components/GoogleSignIn";
 
 export default function LoginPage() {
   return (
     <Suspense>
-      <AuthForm mode="login" />
+      <GoogleSignIn />
     </Suspense>
   );
 }

@@ -20,7 +20,7 @@ export function SignInNudge({ what = "these files", note }: { what?: string; not
       <p className="min-w-0 flex-1 text-fg2">
         Sign in to keep {what}. {tail}
       </p>
-      <LinkButton href="/signup" size="sm" variant="primary">Create free account</LinkButton>
+      <LinkButton href="/login" size="sm" variant="primary">Sign in with Google</LinkButton>
     </div>
   );
 }

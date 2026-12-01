@@ -7,18 +7,16 @@ import { claimGuest, getMe } from "@/lib/api";
 import type { Me } from "@/lib/types";
 import { notify } from "@/lib/notify";
 
-/** Map raw Supabase auth errors to calm, actionable text. */
+/** Map raw Supabase / Google sign-in errors to calm, actionable text. */
 export function friendlyAuthError(raw: string | undefined | null): string {
   const m = (raw ?? "").toLowerCase();
   if (!m) return "Something went wrong. Please try again.";
-  if (m.includes("invalid login credentials")) return "That email and password don't match. Check them and try again.";
-  if (m.includes("email not confirmed")) return "Confirm your email first. We sent you a link when you signed up.";
-  if (m.includes("already registered") || m.includes("already been registered")) return "An account with that email already exists. Try signing in instead.";
-  if (m.includes("password should be") || m.includes("weak password")) return "Choose a stronger password (at least 6 characters).";
+  if (m.includes("provider is not enabled") || m.includes("unsupported provider")) return "Google sign-in isn't switched on for this site yet.";
+  if (m.includes("access_denied") || m.includes("access denied")) return "You cancelled the Google sign-in. Try again whenever you're ready.";
+  if (m.includes("redirect_uri_mismatch") || m.includes("redirect uri")) return "Google sign-in is set up with the wrong redirect address. The site owner needs to fix it.";
   if (m.includes("rate limit") || m.includes("for security purposes") || m.includes("too many")) return "Too many attempts. Wait a minute and try again.";
   if (m.includes("failed to fetch") || m.includes("network")) return "Can't reach the sign-in service. Check your connection and try again.";
-  if (m.includes("invalid email") || m.includes("unable to validate email")) return "That email address doesn't look right.";
-  if (m.includes("provider is not enabled") || m.includes("unsupported provider")) return "Google sign-in isn't switched on for this site yet.";
+  if (m.includes("code verifier") || m.includes("pkce") || m.includes("flow state")) return "The sign-in took too long or was opened in a different browser. Please start again.";
   return raw as string;
 }
 
@@ -28,9 +26,8 @@ type AuthCtx = {
   loading: boolean;
   authEnabled: boolean;
   me: Me | null;
-  signIn: (email: string, password: string) => Promise<string | null>;
-  signUp: (email: string, password: string) => Promise<{ error: string | null; needsConfirm: boolean }>;
-  signInWithGoogle: () => Promise<string | null>;
+  /** Starts Google sign-in. `next` is the page to open afterwards. Resolves with an error message, or null (the browser is leaving). */
+  signInWithGoogle: (next?: string) => Promise<string | null>;
   signOut: () => Promise<void>;
 };
 
@@ -95,37 +92,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       loading,
       authEnabled,
       me,
-      signIn: async (email, password) => {
-        const sb = getSupabase();
-        if (!sb) return "Sign-in is not configured yet.";
-        try {
-          const { error } = await sb.auth.signInWithPassword({ email, password });
-          return error ? friendlyAuthError(error.message) : null;
-        } catch (e) {
-          return friendlyAuthError((e as Error).message);
-        }
-      },
-      signUp: async (email, password) => {
-        const sb = getSupabase();
-        if (!sb) return { error: "Sign-up is not configured yet.", needsConfirm: false };
-        try {
-          const { data, error } = await sb.auth.signUp({
-            email,
-            password,
-            options: { emailRedirectTo: typeof window !== "undefined" ? `${window.location.origin}/dashboard` : undefined },
-          });
-          return { error: error ? friendlyAuthError(error.message) : null, needsConfirm: !error && !data.session };
-        } catch (e) {
-          return { error: friendlyAuthError((e as Error).message), needsConfirm: false };
-        }
-      },
-      signInWithGoogle: async () => {
+      signInWithGoogle: async (next = "/dashboard") => {
         const sb = getSupabase();
         if (!sb) return "Sign-in is not configured yet.";
         try {
           const { error } = await sb.auth.signInWithOAuth({
             provider: "google",
-            options: { redirectTo: `${window.location.origin}/dashboard` },
+            options: { redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` },
           });
           return error ? friendlyAuthError(error.message) : null;
         } catch (e) {

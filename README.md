@@ -32,6 +32,7 @@ npm install && npm run dev        # http://localhost:3000
 
 - [`CLAUDE.md`](CLAUDE.md): rules for AI agents working on this repo (stack, UI rules, process)
 - [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md): the scope checklist
+- [`docs/GOOGLE-LOGIN.md`](docs/GOOGLE-LOGIN.md): Google sign-in setup (Google Cloud + Supabase)
 - [`docs/DEPLOY-FREE.md`](docs/DEPLOY-FREE.md): go live for free (Vercel + Render + Supabase + Cloudinary)
 - [`docs/DEPLOY.md`](docs/DEPLOY.md): paid setup on your own server, every env value and where to get it
 - [`docs/SEO.md`](docs/SEO.md): search and marketing plan

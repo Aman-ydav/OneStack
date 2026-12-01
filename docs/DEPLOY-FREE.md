@@ -68,8 +68,8 @@ Create a **private** repository, then in `C:\dev\OneStack`: `git init`, `git add
 ### 5. Connect the two (fix the guesses)
 On Render, set `FRONTEND_URL` and `CORS_ALLOWED_ORIGINS` to your real Vercel address (no trailing slash) and let it redeploy. If the browser console shows a CORS error later, this is the setting to check.
 
-### 6. Supabase login settings
-Supabase > Authentication > URL Configuration: Site URL = your Vercel address; add `https://YOUR-SITE.vercel.app/**` and `http://localhost:3000/**` to Redirect URLs. Supabase's built-in sign-up email is heavily rate limited; for a real launch add a free email sender under Authentication > SMTP Settings (Brevo and Resend both have free plans).
+### 6. Login settings
+Sign-in is Google only (no passwords, no emails to send). Follow [`GOOGLE-LOGIN.md`](GOOGLE-LOGIN.md): create the Google OAuth client, turn on the Google provider in Supabase, turn the Email provider off, and set the Site URL and Redirect URLs to your Vercel address.
 
 ### 7. Optional: keep the API awake
 uptimerobot.com (free) > New monitor > HTTP(s) > `https://YOUR-API.onrender.com/api/health/` every 5 minutes. A side benefit: it alerts you if the API goes down.
