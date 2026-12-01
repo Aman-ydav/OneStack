@@ -8,10 +8,10 @@ import { AppToaster } from "@/components/AppToaster";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { GITHUB_URL, LINKEDIN_URL, SITE_NAME, abs } from "@/lib/seo/site";
+import { GITHUB_URL, LINKEDIN_URL, SITE_NAME, SITE_URL, abs } from "@/lib/seo/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(SITE_URL),
   title: { default: "OneStack: Free Online PDF, Image and QR Tools. No Sign-up", template: "%s | OneStack" },
   description:
     "Merge and compress PDF, convert Word to PDF, resize and compress images, make QR codes and short links. Free online tools, no sign-up, instant download.",
