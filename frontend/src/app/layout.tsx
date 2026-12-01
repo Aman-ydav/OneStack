@@ -18,7 +18,8 @@ export const metadata: Metadata = {
   applicationName: "OneStack",
   // Search engine ownership checks. Paste the codes into Vercel env vars (see docs/SEARCH-CONSOLE.md).
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    // Public by design (it is a meta tag anyone can see). The env var, if set, overrides it.
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "zq6odNVLIyg3zZdV4SxpVl8B1PZjGT7ouMSNsbC-ybI",
     ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
       ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } }
       : {}),
