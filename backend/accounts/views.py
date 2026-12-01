@@ -18,6 +18,11 @@ from qrcodes.serializers import qr_out
 
 
 @api_view(["GET"])
+def root(request):
+    return Response({"service": "OneStack API", "ok": True, "health": "/api/health/"})
+
+
+@api_view(["GET"])
 def health(request):
     return Response({"ok": True})
 

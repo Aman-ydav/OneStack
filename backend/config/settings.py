@@ -1,6 +1,7 @@
 """OneStack settings. Everything is environment-driven (see .env.example)."""
 import os
 import shutil
+import sys
 from pathlib import Path
 
 import dj_database_url
@@ -24,8 +25,13 @@ if not DEBUG and SECRET_KEY == "dev-insecure-change-me":
     raise RuntimeError("Set SECRET_KEY in production")
 ALLOWED_HOSTS = env_list("ALLOWED_HOSTS", "localhost,127.0.0.1,testserver") if DEBUG else env_list("ALLOWED_HOSTS")
 
+# Render sets these for the service it runs, so a wrong guess in the dashboard cannot lock the API out.
+_render_host = os.getenv("RENDER_EXTERNAL_HOSTNAME")
+if _render_host and _render_host not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(_render_host)
+
 FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3000").rstrip("/")
-PUBLIC_BASE_URL = os.getenv("PUBLIC_BASE_URL", "http://localhost:8000").rstrip("/")
+PUBLIC_BASE_URL = (os.getenv("PUBLIC_BASE_URL") or os.getenv("RENDER_EXTERNAL_URL") or "http://localhost:8000").rstrip("/")
 # Host shown in short links. Defaults to the API host; set to your main domain when /s/<code> is proxied there.
 SHORT_LINK_BASE_URL = (os.getenv("SHORT_LINK_BASE_URL") or PUBLIC_BASE_URL).rstrip("/")
 
@@ -58,6 +64,10 @@ if _db_url:
     DATABASES = {"default": dj_database_url.parse(_db_url, conn_max_age=60, ssl_require=not DEBUG)}
 else:
     DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
+
+# `manage.py test` must never touch a real database (Supabase included): always use a throwaway local one.
+if "test" in sys.argv[1:2]:
+    DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 LANGUAGE_CODE = "en-us"
@@ -97,6 +107,9 @@ REST_FRAMEWORK["NUM_PROXIES"] = int(os.getenv("NUM_PROXIES") or ("0" if DEBUG el
 
 # ---- CORS
 CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS", FRONTEND_URL + ",http://localhost:3000,http://127.0.0.1:3000")
+# Vercel gives every deployment its own address (name-abc123-team.vercel.app). List patterns here to allow previews,
+# e.g. CORS_ALLOWED_ORIGIN_REGEXES=^https://one-stack-.*-amans-projects-1dd8756b\.vercel\.app$
+CORS_ALLOWED_ORIGIN_REGEXES = env_list("CORS_ALLOWED_ORIGIN_REGEXES")
 CORS_ALLOW_HEADERS = ["accept", "authorization", "content-type", "x-guest-id", "origin"]
 CORS_EXPOSE_HEADERS = ["content-disposition"]
 
