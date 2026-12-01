@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+/* Semantic tokens. Light is the default; dark applies with <html data-theme="dark">.
+   Use these in components (text-fg, text-muted, bg-panel, border-fg/10, ...) instead of raw white / neutral-* / hex. */
+:root {
+  --c-bg: #ffffff;
+  --c-panel: #fafafb;
+  --c-fg: #0a0a12;
+  --c-fg2: #2b2b3a;
+  --c-muted: #5a5a6b;
+  --c-subtle: #767687;
+  --c-faint: #a3a3b2;
+  --c-line: rgba(10, 10, 20, 0.1);
+  --c-accent: #4f46e5;
+  --c-ok: #047857;
+  --c-warn: #b45309;
+  --c-bad: #dc2626;
+  --c-on-fg: #ffffff; /* text on a bg-fg surface */
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --c-bg: #07070a;
+  --c-panel: #0d0d12;
+  --c-fg: #ffffff;
+  --c-fg2: #d4d4dc;
+  --c-muted: #a1a1ad;
+  --c-subtle: #7c7c8a;
+  --c-faint: #5a5a68;
+  --c-line: rgba(255, 255, 255, 0.08);
+  --c-accent: #a5b4fc;
+  --c-ok: #6ee7b7;
+  --c-warn: #fcd34d;
+  --c-bad: #fda4af;
+  --c-on-fg: #07070a;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-bg: var(--c-bg);
+  --color-panel: var(--c-panel);
+  --color-fg: var(--c-fg);
+  --color-fg2: var(--c-fg2);
+  --color-muted: var(--c-muted);
+  --color-subtle: var(--c-subtle);
+  --color-faint: var(--c-faint);
+  --color-line: var(--c-line);
+  --color-accent: var(--c-accent);
+  --color-ok: var(--c-ok);
+  --color-warn: var(--c-warn);
+  --color-bad: var(--c-bad);
+  --color-on-fg: var(--c-on-fg);
+  --color-brand: #6366f1;
+  --color-brand2: #22d3ee;
+  --animate-spotlight: spotlight 2s ease 0.75s 1 forwards;
+  --animate-meteor: meteor 5s linear infinite;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+/* Hue tints that were picked for a dark page: darken them on light so they keep contrast. */
+:root:not([data-theme="dark"]) {
+  --color-indigo-200: var(--color-indigo-700);
+  --color-indigo-300: var(--color-indigo-600);
+  --color-cyan-300: var(--color-cyan-700);
+  --color-sky-300: var(--color-sky-700);
+  --color-violet-300: var(--color-violet-600);
+  --color-pink-300: var(--color-pink-600);
+  --color-emerald-300: var(--color-emerald-700);
+  --color-emerald-400: var(--color-emerald-600);
+  --color-amber-300: var(--color-amber-700);
+  --color-rose-200: var(--color-rose-700);
+  --color-rose-300: var(--color-rose-600);
+  --color-rose-400: var(--color-rose-600);
+}
+
+html {
+  background: var(--c-bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--c-bg);
+  color: var(--c-fg2);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.3);
+}
+
+@keyframes spotlight {
+  0% { opacity: 0; transform: translate(-72%, -62%) scale(0.5); }
+  100% { opacity: 1; transform: translate(-50%, -40%) scale(1); }
+}
+@keyframes meteor {
+  0% { transform: rotate(215deg) translateX(0); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: rotate(215deg) translateX(-500px); opacity: 0; }
+}
+@keyframes shimmer {
+  from { background-position: 0 0; }
+  to { background-position: -200% 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.glass {
+  background: var(--c-panel);
+  border: 1px solid var(--c-line);
+}
+
+.text-gradient {
+  background: linear-gradient(180deg, var(--c-fg) 30%, var(--c-muted));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.text-gradient-brand {
+  background: linear-gradient(90deg, #6366f1, #06b6d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Footer wordmark: faint ink with a soft indigo highlight sweeping across, always moving (no hover). */
+.wordmark-shimmer {
+  background-image: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--c-fg) 7%, transparent) 38%,
+    rgba(99, 102, 241, 0.5) 50%,
+    color-mix(in srgb, var(--c-fg) 7%, transparent) 62%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: wordmark-sweep 6s ease-in-out infinite;
+}
+@keyframes wordmark-sweep {
+  0% { background-position: 150% 0; }
+  100% { background-position: -50% 0; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
