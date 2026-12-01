@@ -38,6 +38,7 @@ def me(request):
             "libreoffice": bool(settings.LIBREOFFICE_PATH),
             "ghostscript": bool(settings.GHOSTSCRIPT_PATH),
             "cloudinary": settings.CLOUDINARY_CONFIGURED,
+            "durable_storage": settings.SUPABASE_STORAGE_CONFIGURED or settings.CLOUDINARY_CONFIGURED,
             "async_jobs": True,
         },
     })

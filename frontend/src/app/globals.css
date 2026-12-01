@@ -136,18 +136,28 @@ body {
   color: transparent;
 }
 
-/* Footer wordmark: faint ink with a soft indigo highlight sweeping across, always moving (no hover). */
+/* Footer wordmark: soft ink with an indigo highlight sweeping across, always moving (no hover). Stronger on light. */
+:root { --wm-base: color-mix(in srgb, var(--c-fg) 15%, transparent); --wm-hi: rgba(79, 70, 229, 0.6); }
+:root[data-theme="dark"] { --wm-base: color-mix(in srgb, var(--c-fg) 8%, transparent); --wm-hi: rgba(129, 140, 248, 0.55); }
 .wordmark-shimmer {
-  background-image: linear-gradient(
-    100deg,
-    color-mix(in srgb, var(--c-fg) 7%, transparent) 38%,
-    rgba(99, 102, 241, 0.5) 50%,
-    color-mix(in srgb, var(--c-fg) 7%, transparent) 62%
-  );
+  background-image: linear-gradient(100deg, var(--wm-base) 38%, var(--wm-hi) 50%, var(--wm-base) 62%);
   background-size: 260% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: wordmark-sweep 6s ease-in-out infinite;
+}
+/* the logo mark in front of the word, painted with the same moving gradient */
+.wordmark-logo {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.1em;
+  vertical-align: -0.02em;
+  background-image: linear-gradient(100deg, var(--wm-base) 38%, var(--wm-hi) 50%, var(--wm-base) 62%);
+  background-size: 260% 100%;
+  -webkit-mask: url("/logo-mark.svg") center / contain no-repeat;
+  mask: url("/logo-mark.svg") center / contain no-repeat;
   animation: wordmark-sweep 6s ease-in-out infinite;
 }
 @keyframes wordmark-sweep {

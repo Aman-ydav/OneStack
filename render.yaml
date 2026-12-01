@@ -1,0 +1,42 @@
+# Render Blueprint: the free API deployment. Dashboard: New > Blueprint > pick this repo.
+# Values marked `sync: false` are asked for in the dashboard when you create it (never stored in git).
+services:
+  - type: web
+    name: onestack-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /api/health/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: NUM_PROXIES
+        value: "1"
+      - key: MAX_UPLOAD_MB
+        value: "10"
+      - key: ALLOWED_HOSTS
+        sync: false          # e.g. onestack-api.onrender.com
+      - key: PUBLIC_BASE_URL
+        sync: false          # e.g. https://onestack-api.onrender.com
+      - key: FRONTEND_URL
+        sync: false          # your Vercel address, e.g. https://onestack.vercel.app
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false          # same as FRONTEND_URL
+      - key: DATABASE_URL
+        sync: false          # Supabase > Connect > Session pooler
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false          # optional, see docs/DEPLOY-FREE.md
+      - key: SUPABASE_SERVICE_KEY
+        sync: false          # SECRET, server only
+      - key: SUPABASE_BUCKET
+        value: onestack-files
+      - key: CLOUDINARY_URL
+        sync: false

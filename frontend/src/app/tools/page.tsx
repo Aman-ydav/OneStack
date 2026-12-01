@@ -5,7 +5,6 @@ import {
 import { PageShell } from "@/components/PageShell";
 import { CardSpotlight } from "@/components/aceternity/card-spotlight";
 import { GuestFilesPanel } from "@/components/GuestFilesPanel";
-import { GROUP_LABEL, pagesInGroup, type Group } from "@/lib/seo/pages";
 
 export const metadata = {
   title: "All Free Online Tools: PDF, Image, Document, QR",
@@ -48,23 +47,6 @@ export default function ToolsPage() {
         ))}
       </div>
       <GuestFilesPanel />
-      <div className="mt-16 grid gap-10">
-        <h2 className="text-2xl font-semibold tracking-tight text-fg sm:text-3xl">Every converter and quick tool</h2>
-        <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-4">
-          {(["pdf", "document", "image", "link"] as Group[]).map((g) => (
-            <section key={g} aria-labelledby={`g-${g}`}>
-              <h3 id={`g-${g}`} className="text-xs font-semibold uppercase tracking-[0.14em] text-fg">{GROUP_LABEL[g]}</h3>
-              <ul className="mt-4 grid gap-2.5">
-                {pagesInGroup(g).map((p) => (
-                  <li key={p.slug}>
-                    <Link href={`/${p.slug}`} className="text-sm text-muted transition-colors hover:text-fg">{p.h1}</Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
-      </div>
     </PageShell>
   );
 }

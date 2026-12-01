@@ -47,7 +47,8 @@ def upload(name, data):
     return f
 
 
-@override_settings(SUPABASE_JWT_SECRET="x" * 40, CELERY_TASK_ALWAYS_EAGER=True)
+# CLOUDINARY_CONFIGURED=False: tests must never upload to a real Cloudinary account
+@override_settings(SUPABASE_JWT_SECRET="x" * 40, CELERY_TASK_ALWAYS_EAGER=True, CLOUDINARY_CONFIGURED=False)
 class Smoke(TestCase):
     def hdr(self, authed=False):
         h = {"HTTP_X_GUEST_ID": GUEST}
@@ -219,3 +220,43 @@ class Smoke(TestCase):
         self.assertEqual(dl.status_code, 200)
         self.assertIn("attachment", dl["Content-Disposition"])
         self.assertEqual(self.client.delete(f"/api/files/{fid}/", **self.hdr(True)).status_code, 204)
+
+
+@override_settings(
+    SUPABASE_URL="https://x.supabase.co", SUPABASE_SERVICE_KEY="k", SUPABASE_STORAGE_CONFIGURED=True,
+    CLOUDINARY_CONFIGURED=False, CELERY_TASK_ALWAYS_EAGER=True,
+)
+class StorageRouting(TestCase):
+    def test_documents_go_to_supabase_and_come_back(self):
+        from unittest import mock
+
+        from accounts.authentication import Identity
+        from files import storage
+
+        calls = []
+
+        def fake(method, path, data=None, content_type=None):
+            calls.append((method, path))
+            return b"%PDF-stored" if method == "GET" else b""
+
+        with mock.patch("files.storage._sb_request", side_effect=fake):
+            row = storage.save_file(Identity(guest_id="guest-abcdef01"), b"%PDF-1.4 hi", "a.pdf", tool="t")
+            self.assertEqual(row.storage, "supabase")
+            self.assertTrue(row.key.startswith("outputs/") and row.key.endswith(".pdf"))
+            r = self.client.get(f"/api/files/{row.id}/download/")
+            self.assertEqual(r.status_code, 200)
+            self.assertEqual(r.content, b"%PDF-stored")
+            storage.delete_file(row)
+        self.assertEqual([c[0] for c in calls], ["POST", "GET", "DELETE"])
+
+    def test_remote_failure_falls_back_to_disk(self):
+        from unittest import mock
+
+        from accounts.authentication import Identity
+        from files import storage
+
+        with mock.patch("files.storage._sb_request", side_effect=OSError("boom")):
+            row = storage.save_file(Identity(guest_id="guest-abcdef01"), b"%PDF-1.4 hi", "b.pdf", tool="t")
+        self.assertEqual(row.storage, "local")
+        self.assertEqual(self.client.get(f"/api/files/{row.id}/download/").status_code, 200)
+        storage.delete_file(row)

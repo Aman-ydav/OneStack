@@ -15,7 +15,7 @@ def env_bool(name, default=False):
 
 
 def env_list(name, default=""):
-    return [x.strip() for x in os.getenv(name, default).split(",") if x.strip()]
+    return [x.strip() for x in (os.getenv(name) or default).split(",") if x.strip()]
 
 
 DEBUG = env_bool("DEBUG", True)
@@ -26,6 +26,8 @@ ALLOWED_HOSTS = env_list("ALLOWED_HOSTS", "localhost,127.0.0.1,testserver") if D
 
 FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3000").rstrip("/")
 PUBLIC_BASE_URL = os.getenv("PUBLIC_BASE_URL", "http://localhost:8000").rstrip("/")
+# Host shown in short links. Defaults to the API host; set to your main domain when /s/<code> is proxied there.
+SHORT_LINK_BASE_URL = (os.getenv("SHORT_LINK_BASE_URL") or PUBLIC_BASE_URL).rstrip("/")
 
 INSTALLED_APPS = [
     "django.contrib.contenttypes",
@@ -84,6 +86,15 @@ REST_FRAMEWORK = {
     "UNAUTHENTICATED_TOKEN": None,
 }
 
+# ---- Behind a reverse proxy (nginx + Cloudflare) in production
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    USE_X_FORWARDED_HOST = True
+    SECURE_HSTS_SECONDS = int(os.getenv("HSTS_SECONDS") or "0")  # raise to 31536000 once HTTPS is confirmed working
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = SECURE_HSTS_SECONDS > 0
+# Cloudflare + nginx = 2 proxies in front of Django, so the real client is 2nd from the right in X-Forwarded-For.
+REST_FRAMEWORK["NUM_PROXIES"] = int(os.getenv("NUM_PROXIES") or ("0" if DEBUG else "2"))
+
 # ---- CORS
 CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS", FRONTEND_URL + ",http://localhost:3000,http://127.0.0.1:3000")
 CORS_ALLOW_HEADERS = ["accept", "authorization", "content-type", "x-guest-id", "origin"]
@@ -92,6 +103,11 @@ CORS_EXPOSE_HEADERS = ["content-disposition"]
 # ---- Supabase auth
 SUPABASE_URL = os.getenv("SUPABASE_URL", "").rstrip("/")
 SUPABASE_JWT_SECRET = os.getenv("SUPABASE_JWT_SECRET", "")
+# Supabase Storage keeps PDFs, ZIPs and documents durable on free hosting whose disk is wiped on restart.
+# SUPABASE_SERVICE_KEY is a SECRET (Project Settings > API > service_role). Server only. Never in the website.
+SUPABASE_SERVICE_KEY = os.getenv("SUPABASE_SERVICE_KEY", "")
+SUPABASE_BUCKET = os.getenv("SUPABASE_BUCKET") or "onestack-files"
+SUPABASE_STORAGE_CONFIGURED = bool(SUPABASE_URL and SUPABASE_SERVICE_KEY)
 
 # ---- Cloudinary (optional; local media storage otherwise)
 CLOUDINARY_CONFIGURED = bool(

@@ -288,9 +288,6 @@ export function Navbar() {
             Dashboard
             {pathname.startsWith("/dashboard") && <span className="absolute -bottom-[13px] left-1/2 h-px w-5 -translate-x-1/2 bg-fg" />}
           </Link>
-          <Link href="/#how" onMouseEnter={close} className="rounded-full px-3.5 py-2 text-sm font-medium text-muted transition-colors hover:text-fg">
-            How it works
-          </Link>
         </nav>
 
         <div className="ml-auto flex items-center gap-1.5" onMouseEnter={close}>
@@ -434,7 +431,6 @@ export function Navbar() {
                 </div>
               ))}
               <Link href="/dashboard" className="rounded-2xl border border-fg/10 px-4 py-3.5 text-[15px] font-medium text-fg">Dashboard</Link>
-              <Link href="/#how" className="rounded-2xl border border-fg/10 px-4 py-3.5 text-[15px] font-medium text-fg">How it works</Link>
             </div>
             <div className="mt-6 grid gap-2">
               <Link href="/tools" className="grid h-12 place-items-center rounded-full bg-fg text-sm font-medium text-on-fg">{user ? "Open tools" : "Get started"}</Link>

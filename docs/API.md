@@ -28,7 +28,7 @@ type FileOut = {
   mime: string;
   kind: "image" | "pdf" | "doc" | "zip" | "text" | "other";
   size: number;          // bytes
-  url: string;           // absolute URL, viewable inline (Cloudinary URL for images when configured, else backend /media or /api/files/<id>/view/)
+  url: string;           // absolute URL, viewable inline (Cloudinary URL for images when configured, else /api/files/<id>/view/)
   download_url: string;  // absolute URL, forces download: /api/files/<id>/download/
   tool: string;          // e.g. "image.compress"
   created_at: string;    // ISO

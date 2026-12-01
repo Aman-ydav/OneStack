@@ -25,7 +25,8 @@ def validate_target(url):
     host = p.hostname or ""
     if p.scheme not in ("http", "https") or not host or not ("." in host or host == "localhost") or len(url) > 2048:
         raise ApiError("Enter a valid http(s) URL", "validation_error", fields={"target_url": ["Enter a valid URL."]})
-    if urlparse(settings.PUBLIC_BASE_URL).netloc == p.netloc and p.path.startswith("/s/"):
+    own_hosts = {urlparse(settings.PUBLIC_BASE_URL).netloc, urlparse(settings.SHORT_LINK_BASE_URL).netloc}
+    if p.netloc in own_hosts and p.path.startswith("/s/"):
         raise ApiError("That is already a OneStack short link", "validation_error", fields={"target_url": ["Already shortened."]})
     return url
 

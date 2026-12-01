@@ -8,7 +8,7 @@ import { AppToaster } from "@/components/AppToaster";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { SITE_NAME, abs } from "@/lib/seo/site";
+import { GITHUB_URL, LINKEDIN_URL, SITE_NAME, abs } from "@/lib/seo/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
@@ -18,7 +18,6 @@ export const metadata: Metadata = {
   applicationName: "OneStack",
   alternates: { canonical: "/" },
   // Logo lives in /public/logo-mark.svg (see docs/ASSETS.md). Social cards are generated: app/opengraph-image.tsx
-  icons: { icon: "/logo-mark.svg" },
   openGraph: {
     type: "website",
     siteName: "OneStack",
@@ -39,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <JsonLd
           data={[
-            { "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: abs("/"), logo: abs("/logo-mark.svg") },
+            { "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: abs("/"), logo: abs("/icon-512.png"), sameAs: [GITHUB_URL, LINKEDIN_URL] },
             { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: abs("/") },
           ]}
         />

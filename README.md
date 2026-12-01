@@ -32,5 +32,8 @@ npm install && npm run dev        # http://localhost:3000
 
 - [`CLAUDE.md`](CLAUDE.md): rules for AI agents working on this repo (stack, UI rules, process)
 - [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md): the scope checklist
+- [`docs/DEPLOY-FREE.md`](docs/DEPLOY-FREE.md): go live for free (Vercel + Render + Supabase + Cloudinary)
+- [`docs/DEPLOY.md`](docs/DEPLOY.md): paid setup on your own server, every env value and where to get it
+- [`docs/SEO.md`](docs/SEO.md): search and marketing plan
 - [`docs/API.md`](docs/API.md): the API contract between frontend and backend
 - [`backend/README.md`](backend/README.md), [`frontend/README.md`](frontend/README.md)

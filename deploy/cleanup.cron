@@ -1,0 +1,2 @@
+# Use this INSTEAD of Celery beat when you do not run Redis. Install with: sudo -u onestack crontab deploy/cleanup.cron
+*/15 * * * * cd /srv/onestack/backend && .venv/bin/python manage.py cleanup_expired >> /var/log/onestack-cleanup.log 2>&1

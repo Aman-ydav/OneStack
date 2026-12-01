@@ -12,7 +12,7 @@ def link_out(link, request=None):
     return {
         "id": str(link.id),
         "code": link.code,
-        "short_url": f"{settings.PUBLIC_BASE_URL}/s/{link.code}",
+        "short_url": f"{settings.SHORT_LINK_BASE_URL}/s/{link.code}",
         "target_url": link.target_url,
         "title": link.title,
         "is_active": link.is_active,

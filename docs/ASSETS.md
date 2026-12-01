@@ -1,4 +1,6 @@
-# Images and logo to add
+# Images and logo
+
+**Logo: done.** It was traced from your image into `frontend/public/logo-mark.svg`, with favicon (`src/app/favicon.ico`, `src/app/icon.svg`), `src/app/apple-icon.png`, `public/icon-192.png`, `public/icon-512.png` and a web manifest. The logo prompts below are no longer needed.
 
 Everything below goes in `frontend/public/`. **The site works without any of them**: every image slot falls back to a soft gradient (and the logo to a built-in mark) until the file exists. Add a file with the exact name and refresh.
 
